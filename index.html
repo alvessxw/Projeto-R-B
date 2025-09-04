@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>R&B Cultura</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cor-fundo: #0D0D0D;
+      --cor-secundaria: #1F1F2E;
+      --cor-destaque: #FF4C4C;
+      --cor-hover: #FF6B6B;
+      --cor-texto: #F5F5F5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+      outline-offset: 4px;
+    }
+
+    /* Contraste claro profissional */
+body.alto-contraste {
+  background-color: #F5F5F5 !important;
+  color: #222 !important;
+  font-family: Arial, Helvetica, sans-serif !important; /* Fonte alterada */
+}
+
+    body.alto-contraste header,
+    body.alto-contraste #sobre,
+    body.alto-contraste #galeria .fundo-galeria,
+    body.alto-contraste #contato,
+    body.alto-contraste footer {
+      background-color: #FFFFFF !important;
+      color: #222 !important;
+      border-color: #DDDDDD !important;
+      box-shadow: none !important;
+    }
+
+    body.alto-contraste .nav-link {
+      color: #8A2BE2 !important; /* destaque roxo */
+    }
+
+    body.alto-contraste .nav-link:hover,
+    body.alto-contraste .nav-link:focus {
+      color: #FF4C4C !important;
+    }
+
+    body.alto-contraste .btn-custom {
+      background-color: #8A2BE2 !important;
+      color: #FFFFFF !important;
+      border: 2px solid #8A2BE2 !important;
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    body.alto-contraste .btn-custom:hover,
+    body.alto-contraste .btn-custom:focus {
+      background-color: #FF4C4C !important;
+      color: #FFFFFF !important;
+      border-color: #FF4C4C !important;
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    /* Texto da primeira seção no contraste claro */
+body.alto-contraste .inicio-fundo h1 {
+  font-family: 'Arial Black', Gadget, sans-serif !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+    header {
+      background-color: var(--cor-secundaria);
+      border-bottom: 2px solid var(--cor-destaque);
+    }
+
+    .nav-link {
+      color: var(--cor-destaque);
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: var(--cor-texto);
+      text-decoration: underline;
+    }
+
+    /* Botões */
+    .btn-custom {
+      background-color: var(--cor-destaque);
+      border: none;
+      color: var(--cor-fundo);
+      font-weight: 700;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-custom:hover,
+    .btn-custom:focus {
+      background-color: var(--cor-hover);
+      color: var(--cor-fundo);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 3rem auto;
+    }
+
+    /* Seção Início */
+    .inicio-fundo {
+      background-color: var(--cor-secundaria);
+      border-radius: 15px;
+      padding: 4rem;
+      color: var(--cor-texto);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .inicio-fundo h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 10px #000;
+    }
+
+    .inicio-fundo .btn-custom {
+      font-size: 1.2rem;
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      box-shadow: 0 0 15px var(--cor-destaque);
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    .inicio-fundo .btn-custom:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px var(--cor-hover);
+      background-color: var(--cor-hover);
+    }
+
+    /* Seção Sobre */
+    #sobre {
+      background-color: var(--cor-secundaria);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-top: 3rem;
+      box-shadow: 0 0 15px var(--cor-destaque);
+      text-align: center;
+    }
+
+    #sobre h2 {
+      font-size: 2.5rem;
+      color: var(--cor-destaque);
+      margin-bottom: 1rem;
+    }
+
+    /* Galeria */
+    #galeria h2 {
+      color: var(--cor-destaque);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      font-size: 2.5rem;
+      text-align: center;
+    }
+
+    .fundo-galeria {
+      background-color: var(--cor-secundaria);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 15px var(--cor-destaque);
+    }
+
+    .fundo-galeria img {
+      border-radius: 15px;
+      box-shadow: 0 0 10px var(--cor-destaque);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fundo-galeria img:hover,
+    .fundo-galeria img:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px var(--cor-hover);
+      outline: none;
+    }
+
+    .moldura-descricao {
+      background-color: #2C2C34;
+      box-shadow: 0 0 10px var(--cor-destaque);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 0.5rem;
+      color: var(--cor-texto);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .moldura-descricao:hover {
+      box-shadow: 0 0 20px var(--cor-hover);
+      transform: scale(1.03);
+    }
+
+    /* Contato */
+    #contato {
+      margin-top: 4rem;
+      background-color: var(--cor-secundaria);
+      border-radius: 15px;
+      padding: 3rem 2rem;
+      box-shadow: 0 0 15px var(--cor-destaque);
+    }
+
+    .formulario {
+      background-color: var(--cor-fundo);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: inset 0 0 10px var(--cor-destaque);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-control {
+      background-color: #2a2a2a;
+      border: 1px solid var(--cor-destaque);
+      color: var(--cor-texto);
+      border-radius: 10px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .form-control::placeholder {
+      color: #cfc6a4;
+      font-style: italic;
+    }
+
+    .form-control:focus {
+      background-color: #3a3a3a;
+      border-color: var(--cor-hover);
+      box-shadow: 0 0 8px var(--cor-hover);
+      outline: none;
+      color: var(--cor-texto);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--cor-secundaria);
+      color: var(--cor-destaque);
+      padding: 1.5rem 0;
+      border-top: 2px solid var(--cor-destaque);
+      text-align: center;
+    }
+
+    footer i {
+      font-size: 1.5rem;
+      margin: 0 0.5rem;
+      color: var(--cor-hover);
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    footer i:hover,
+    footer i:focus {
+      color: var(--cor-texto);
+      outline: none;
+    }
+
+    /* Botão de acessibilidade reposicionado */
+    #botao-acessibilidade {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--cor-destaque);
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 1001;
+      color: var(--cor-fundo);
+      box-shadow: 0 0 10px var(--cor-destaque);
+    }
+
+    #botao-acessibilidade.rotacao-botao {
+      transform: rotate(90deg);
+    }
+
+    #opcoes-acessibilidade {
+      display: none;
+      position: fixed;
+      top: 60px; /* logo abaixo do botão */
+      right: 20px;
+      background: var(--cor-secundaria);
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px var(--cor-destaque);
+      z-index: 1000;
+    }
+
+    #opcoes-acessibilidade.apresenta-lista {
+      display: block;
+    }
+
+    /* Foco visível para navegação por teclado */
+    a:focus,
+    button:focus,
+    input:focus,
+    textarea:focus,
+    .nav-link:focus,
+    .fundo-galeria img:focus {
+      outline: 3px solid var(--cor-hover);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="p-4">
+    <nav class="container d-flex justify-content-between align-items-center" aria-label="Menu principal">
+      <ul class="nav mt-3">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container my-5" tabindex="0">
+    <!-- Início -->
+    <section id="inicio" class="inicio-fundo" tabindex="0" aria-label="Seção Início">
+      <h1>Bem-vindo ao Universo do R&B</h1>
+      <a href="#sobre" class="btn btn-custom mt-3">Descubra mais</a>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="my-5 pt-4" tabindex="0" aria-label="Seção Sobre">
+      <div>
+        <h2>O que é o R&B?</h2>
+        <p>
+          O R&B (Rhythm and Blues) é um gênero musical que nasceu no final da década de 1940 nos Estados Unidos,
+          combinando jazz, gospel e blues. Ele evoluiu ao longo das décadas, dando origem a diversas vertentes modernas.
+          Artistas contemporâneos como The Weeknd, SZA, Frank Ocean e Don Toliver continuam expandindo o gênero,
+          misturando melodias suaves com batidas modernas e letras introspectivas.
+        </p>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria" class="my-5" tabindex="0" aria-label="Seção Galeria">
+      <h2>Galeria de Artistas</h2>
+      <div class="fundo-galeria container p-3 mt-3">
+        <div class="row g-4 justify-content-center">
+
+          <div class="col-md-3 text-center">
+            <img src="img/The Weeknd.jfif" alt="The Weeknd no palco" tabindex="0" class="img-fluid" />
+            <div class="moldura-descricao mt-2">
+              <strong>The Weeknd</strong>
+              <p>Cantor canadense conhecido por suas produções de R&B contemporâneo e hits como "Blinding Lights".</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 text-center">
+            <img src="img/Frank Ocean.jfif" alt="Frank Ocean" tabindex="0" class="img-fluid" />
+            <div class="moldura-descricao mt-2">
+              <strong>Frank Ocean</strong>
+              <p>Artista inovador de R&B alternativo, famoso por álbuns aclamados como "Blonde" e "Channel Orange".</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 text-center">
+            <img src="img/Sza.jfif" alt="SZA" tabindex="0" class="img-fluid" />
+            <div class="moldura-descricao mt-2">
+              <strong>SZA</strong>
+              <p>Cantora e compositora americana que mistura R&B, soul e neo-soul, conhecida por "Ctrl".</p>
+            </div>
+          </div>
+
+          <div class="col-md-3 text-center">
+            <img src="img/Don Toliver.jfif" alt="Don Toliver" tabindex="0" class="img-fluid" />
+            <div class="moldura-descricao mt-2">
+              <strong>Don Toliver</strong>
+              <p>Rap/R&B americano famoso por seu estilo melódico e colaborações com Travis Scott e outros artistas.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="my-5" tabindex="0" aria-label="Seção Contato">
+      <h2 class="text-center">Entre em contato</h2>
+      <div class="formulario">
+        <form>
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" id="nome" class="form-control" placeholder="Digite seu nome completo" />
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail" />
+          </div>
+          <div class="mb-3">
+            <label for="mensagem" class="form-label">Mensagem</label>
+            <textarea id="mensagem" class="form-control" rows="4" placeholder="Digite sua mensagem"></textarea>
+          </div>
+          <button type="submit" class="btn btn-custom w-100">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  
+<!-- Botão de acessibilidade -->
+<button id="botao-acessibilidade" aria-expanded="false" aria-label="Abrir menu de acessibilidade">
+  Acessibilidade
+</button>
+
+
+  <!-- Opções de acessibilidade -->
+  <div id="opcoes-acessibilidade" role="region" aria-label="Opções de acessibilidade">
+    <button id="aumentar-fonte" class="btn btn-sm btn-custom w-100 mb-2">A+</button>
+    <button id="diminuir-fonte" class="btn btn-sm btn-custom w-100 mb-2">A-</button>
+    <button id="alterna-contraste" class="btn btn-sm btn-custom w-100">Contraste</button>
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2025. Todos os direitos reservados para Fillipe Alves.</p>
+    <div>
+      <i class="bi bi-facebook" aria-label="Facebook" tabindex="0"></i>
+      <i class="bi bi-instagram" aria-label="Instagram" tabindex="0"></i>
+      <i class="bi bi-twitter-x" aria-label="Twitter" tabindex="0"></i>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const botaoAcessibilidade = document.getElementById('botao-acessibilidade');
+    const opcoesAcessibilidade = document.getElementById('opcoes-acessibilidade');
+    const aumentarFonte = document.getElementById('aumentar-fonte');
+    const diminuirFonte = document.getElementById('diminuir-fonte');
+    const alternaContraste = document.getElementById('alterna-contraste');
+
+    botaoAcessibilidade.addEventListener('click', () => {
+      opcoesAcessibilidade.classList.toggle('apresenta-lista');
+    });
+
+    aumentarFonte.addEventListener('click', () => {
+      document.body.style.fontSize = (parseFloat(getComputedStyle(document.body).fontSize) + 2) + 'px';
+    });
+
+    diminuirFonte.addEventListener('click', () => {
+      document.body.style.fontSize = (parseFloat(getComputedStyle(document.body).fontSize) - 2) + 'px';
+    });
+
+    alternaContraste.addEventListener('click', () => {
+      document.body.classList.toggle('alto-contraste');
+    });
+  </script>
+</body>
+
+</html>
